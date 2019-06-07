@@ -1,0 +1,110 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Model\Category;
+use App\Model\Order;
+use App\Model\OrderProduct;
+use App\Model\Product;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Redirect;
+
+class HomeController extends Controller
+{
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
+    public function index()
+    {
+        $beginTime = Carbon::parse(Config::get('custom.systemBegin'));
+        $endTime = Carbon::parse(Config::get('custom.systemEnd'));
+//        dd($beginTime);
+        if ($beginTime->gt(Carbon::now())) {
+            return view('timer', compact('beginTime'));
+        } else if ($endTime->lt(Carbon::now())) {
+            $beginTime->addDay(1);
+            return view('timer', compact('beginTime'));
+        } else {
+            $categories = Category::get();
+            $products = Product::orderBy('id')->get();
+            return view('home', compact('products', 'categories'));
+        }
+    }
+
+
+    public function category($slug)
+    {
+        $categories = Category::get();
+
+        $products = Product::whereHas('category', function ($query) use ($slug) {
+            $query->where('slug', 'like', '%' . $slug . '%');
+        })->get();
+
+        return view('home', compact('products', 'categories'));
+    }
+
+    public function order(Request $request)
+    {
+        $order = new Order();
+        $order->user_id = auth()->id();
+        $order->total_price = $request['totalPrice'];
+        $order->note = $request['note'];
+        $order->status = Order::NEW_ORDER;
+        $order->save();
+
+        $errors = array();
+        $ordersProducts = array();
+        $errorProductIds = array();
+
+        foreach ($request['quantity'] as $productIdKey => $quantity) {
+
+            if ($request['quantity'][$productIdKey] > 0) {
+                $product = Product::find($productIdKey);
+
+                if ($product->quantity >= $quantity) {
+                    $orderProduct = array();
+                    $orderProduct['order_id'] = $order->id;
+                    $orderProduct['product_id'] = $productIdKey;
+                    $orderProduct['quantity'] = $quantity;
+                    $ordersProducts[] = $orderProduct;
+                } else {
+                    $errors[] = 'Product "' . $product->title . '" is less than your order';
+                    $errorProductIds[] = $product->id;
+                }
+            }
+        }
+
+        if (count($errors) > 0) {
+            Order::destroy($order->id);
+            return Redirect::back()->withErrors($errors)->withInput()->with(compact('errorProductIds', $errorProductIds));
+        } else {
+            foreach ($ordersProducts as $value) {
+                $productId = $value['product_id'];
+                $quantity = $value['quantity'];
+
+                $product = Product::find($productId);
+
+                if ($product->quantity >= $quantity) {
+                    $product->quantity = $product->quantity - $quantity;
+                    $product->save();
+
+                    $orderProduct = new OrderProduct();
+                    $orderProduct->order_id = $value['order_id'];
+                    $orderProduct->product_id = $productId;
+                    $orderProduct->quantity = $quantity;
+                    $orderProduct->save();
+                } else {
+                    Order::destroy($order->id);
+                    return Redirect::back()->withErrors(['Something went wrong!! Try again.']);
+                }
+
+            }
+        }
+
+        return redirect()->route('home')->with('success', 'Order accepted');
+    }
+}

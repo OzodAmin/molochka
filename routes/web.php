@@ -1,0 +1,23 @@
+<?php
+
+Route::get('login', 'Auth\LoginController@showLoginForm')->name('login');
+Route::post('login', 'Auth\LoginController@login');
+Route::post('logout', 'Auth\LoginController@logout')->name('logout');
+
+Route::get('/', 'HomeController@index')->name('home');
+Route::get('category/{slug}', 'HomeController@category')->name('category');
+Route::post('order', 'HomeController@order')->name('order');
+
+Route::group(['prefix' => 'backend','middleware' => ['role:admin']], function() {
+
+    Route::get('/', 'Admin\BackendController@index');
+    Route::resource('users','Admin\UserController');
+    Route::resource('categories', 'Admin\CategoryController');
+    Route::resource('products', 'Admin\ProductController');
+    Route::post('updateQuantity', 'Admin\ProductController@updateQuantity');
+    Route::post('ordersList', 'Admin\OrderController@index')->name('ordersList');
+    Route::get('ordersView', 'Admin\OrderController@ordersView')->name('ordersView');
+    Route::get('ordersReportView', 'Admin\OrderController@ordersReportView')->name('ordersReportView');
+    Route::post('ordersReport', 'Admin\OrderController@ordersReport')->name('ordersReport');;
+
+});
