@@ -1107,7 +1107,7 @@ li.sale-noti > a {
 
 .side-menu .sub-menu > li {
   padding-left: 12px;
-  padding-top: 
+  padding-top: 12px
 }
 
 .side-menu .sub-menu a:hover {
@@ -1867,7 +1867,7 @@ li.sale-noti > a {
 */
 .bg-title-page {
   width: 100%;
-  min-height: 239px;
+  min-height: 150px;
   padding-left: 15px;
   padding-right: 15px;
   background-repeat: no-repeat;

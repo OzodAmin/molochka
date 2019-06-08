@@ -1,5 +1,5 @@
 <?php
 return array(
-    'systemBegin' => '12:00',
+    'systemBegin' => '09:00',
     'systemEnd' => '18:00',
 );

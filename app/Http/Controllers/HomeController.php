@@ -20,9 +20,16 @@ class HomeController extends Controller
 
     public function index()
     {
+        $order = Order::where('user_id', auth()->id())->whereDate('created_at', '=', Carbon::today()->toDateString())->count();
+        if ($order > 0) {
+            $order = Order::where('user_id', auth()->id())->whereDate('created_at', '=', Carbon::today()->toDateString())->firstOrFail();
+
+            return view('orderView', compact('order'));
+        }
+
         $beginTime = Carbon::parse(Config::get('custom.systemBegin'));
         $endTime = Carbon::parse(Config::get('custom.systemEnd'));
-//        dd($beginTime);
+
         if ($beginTime->gt(Carbon::now())) {
             return view('timer', compact('beginTime'));
         } else if ($endTime->lt(Carbon::now())) {

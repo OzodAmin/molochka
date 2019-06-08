@@ -123,14 +123,12 @@
             @endforeach
         </div>
     @endif
-    <?php
-    if (old('quantity'))
-        $oldQuantityInput = old('quantity');
-    ?>
+
 
     <!-- Cart -->
     <section class="cart bgwhite p-b-100">
         <div class="container">
+
             <div class="row">
                 <div class="col-md-4">
                     <b>Товар</b>
@@ -154,6 +152,9 @@
 
             @foreach($products as $product)
                 <?php
+                if (old('quantity'))
+                    $oldQuantityInput = old('quantity');
+                
                 if (isset($oldQuantityInput) && in_array($product->id, session()->get('errorProductIds'))) {
                     $errorClass = 'bo4';
                     $errorTitle = 'bg-danger';
@@ -210,7 +211,8 @@
 						Итого:
 					</span>
 
-                    <input class="m-text21 w-size6 w-full-sm" id="totalPrice" name="totalPrice" type="text" value="0"
+                    <input class="m-text21 w-size6 w-full-sm" id="totalPrice" name="totalPrice" type="text"
+                           value="0"
                            readonly>
                     <span class="w-size6"> сум</span>
                 </div>
