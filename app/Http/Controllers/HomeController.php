@@ -77,6 +77,7 @@ class HomeController extends Controller
                     $orderProduct['order_id'] = $order->id;
                     $orderProduct['product_id'] = $productIdKey;
                     $orderProduct['quantity'] = $quantity;
+                    $orderProduct['price'] = $product->price;
                     $ordersProducts[] = $orderProduct;
                 } else {
                     $errors[] = 'Product "' . $product->title . '" is less than your order';
@@ -92,6 +93,7 @@ class HomeController extends Controller
             foreach ($ordersProducts as $value) {
                 $productId = $value['product_id'];
                 $quantity = $value['quantity'];
+                $price = $value['price'];
 
                 $product = Product::find($productId);
 
@@ -103,6 +105,7 @@ class HomeController extends Controller
                     $orderProduct->order_id = $value['order_id'];
                     $orderProduct->product_id = $productId;
                     $orderProduct->quantity = $quantity;
+                    $orderProduct->price = $price;
                     $orderProduct->save();
                 } else {
                     Order::destroy($order->id);

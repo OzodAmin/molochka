@@ -13,11 +13,11 @@
         <label for="exampleInputEmail1">Название:</label>
         {{ Form::text('title', isset($product) ? $product->name : null, ['class' => 'form-control', 'required' => true]) }}
     </div>
-    <div class="form-group {{ $errors->has('name') ? ' has-error' : '' }}">
+    <div class="form-group {{ $errors->has('category_id') ? ' has-error' : '' }}">
         <label for="exampleInputEmail1">Категория:</label>
         {!! Form::select('category_id', ['' => 'Select'] + $categoriesArray, null, ['class' => 'form-control']) !!}
     </div>
-    <div class="form-group {{ $errors->has('name') ? ' has-error' : '' }}">
+    <div class="form-group {{ $errors->has('price') ? ' has-error' : '' }}">
         <label for="exampleInputEmail1">Цена:</label>
         {{ Form::text('price',isset($product) ? $product->price : null,
                                     [

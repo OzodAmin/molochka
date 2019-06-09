@@ -34,15 +34,18 @@
                 <thead>
                 <tr>
                     <th>Продукт</th>
+                    <th>Цена</th>
                     <th>Количество</th>
+                    <th>Сумма</th>
                 </tr>
                 </thead>
                 <tbody>
-                {{dd($order->productsPivotTable)}}
                 @foreach($order->productsPivotTable as $order)
                     <tr>
-                        <th>1</th>
-                        <td>Mark</td>
+                        <th>{{ $order->title }}</th>
+                        <td>{{ number_format($order->pivot->price, 0, '', ' ') }} сум</td>
+                        <td>{{ $order->pivot->quantity }} шт</td>
+                        <td>{{ number_format($order->pivot->price * $order->pivot->quantity, 0, '', ' ') }} сум</td>
                     </tr>
                 @endforeach
                 </tbody>

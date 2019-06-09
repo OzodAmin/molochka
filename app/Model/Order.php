@@ -18,7 +18,7 @@ class Order extends Model
 
     public function productsPivotTable()
     {
-        return $this->belongsToMany('App\Model\Product', 'order_product', 'product_id', 'order_id')->withPivot('quantity');
+        return $this->belongsToMany('App\Model\Product')->withPivot('quantity', 'price');
     }
 
     public function user()
