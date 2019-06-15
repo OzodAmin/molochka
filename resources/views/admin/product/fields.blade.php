@@ -11,7 +11,7 @@
 <div class="box-body">
     <div class="form-group {{ $errors->has('title') ? ' has-error' : '' }}">
         <label for="exampleInputEmail1">Название:</label>
-        {{ Form::text('title', isset($product) ? $product->name : null, ['class' => 'form-control', 'required' => true]) }}
+        {{ Form::text('title', isset($product) ? $product->title : null, ['class' => 'form-control', 'required' => true]) }}
     </div>
     <div class="form-group {{ $errors->has('category_id') ? ' has-error' : '' }}">
         <label for="exampleInputEmail1">Категория:</label>

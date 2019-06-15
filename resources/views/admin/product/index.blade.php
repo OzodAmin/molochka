@@ -32,7 +32,7 @@
 
                     <tr class="categories-users">
                         <td>{{ $product->title }}</td>
-                        <td>{{ $product->price }} Сум</td>
+                        <td>{{ number_format($product->price, 0, '', ' ') }} сум</td>
                         <td contenteditable="true"
                             onblur="updateQuantity({{ $product->id }})"
                             id="{{ $product->id }}">
@@ -57,7 +57,6 @@
             </table>
         </div>
     </div>
-{{--    {{ $products->links() }}--}}
 @endsection
 
 @section('script')

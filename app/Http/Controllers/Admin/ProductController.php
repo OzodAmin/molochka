@@ -29,7 +29,7 @@ class ProductController extends Controller
         $this->validate($request, Product::$rules);
         //create the category role
         $product = new Product();
-        $product->name = $request->input('name');
+        $product->title = $request->input('title');
         $product->category_id = $request->input('category_id');
         $product->price = $request->input('price');
         $product->quantity = 0;
@@ -68,7 +68,7 @@ class ProductController extends Controller
 
         //Find the category and update its details
         $product = Product::find($id);
-        $product->name = $request->input('name');
+        $product->title = $request->input('title');
         $product->category_id = $request->input('category_id');
         $product->price = $request->input('price');
         $product->save();

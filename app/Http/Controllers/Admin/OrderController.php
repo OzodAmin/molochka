@@ -18,7 +18,6 @@ class OrderController extends Controller
             $orders = Order::join('users', 'orders.user_id', '=', 'users.id')->
             join('order_product', 'order_product.order_id', '=', 'orders.id')->
             join('product', 'order_product.product_id', '=', 'product.id')->
-            whereDate('orders.created_at', '=', Carbon::today()->toDateString())->
             where('orders.id', '=', $request->order_id)->
             orderBy('users.id', 'ASC')->
             select(['product.title', 'order_product.quantity']);
@@ -28,10 +27,16 @@ class OrderController extends Controller
         return null;
     }
 
-    public function ordersView()
+    public function ordersView(Request $request)
     {
-        $orders = Order::whereDate('orders.created_at', '=', Carbon::today()->toDateString())->orderBy('user_id', 'ASC')->get();
-        return view('admin.order.index', compact('orders'));
+        if ($request->has('dateFilter'))
+            $date = $request->dateFilter;
+        else
+            $date = Carbon::today()->toDateString();
+
+        $orders = Order::whereDate('orders.created_at', '=', $date)->orderBy('user_id', 'ASC')->get();
+//        dd($orders);
+        return view('admin.order.index', compact('orders', 'request'));
     }
 
     public function ordersReportView()

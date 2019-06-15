@@ -7,49 +7,38 @@
 
 @section('css')
     <link href="{{ asset('DataTables/DataTables-1.10.18/css/jquery.dataTables.min.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('bootstrap-datepicker/css/bootstrap-datepicker.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('bootstrap-select/css/bootstrap-select.min.css') }}">
 @endsection
 
 @section('content')
-    {{--<div class="panel panel-default">--}}
-    {{--<div class="panel-body">--}}
-    {{--<table class="table table-striped table-bordered table-condensed" id="table">--}}
-    {{--<thead>--}}
-    {{--<tr>--}}
-    {{--<th>Пользователь</th>--}}
-    {{--<th>Товар</th>--}}
-    {{--<th>Количество</th>--}}
-    {{--<th>Дата</th>--}}
-    {{--</tr>--}}
-    {{--</thead>--}}
-    {{--</table>--}}
-    {{--</div>--}}
-    {{--</div>--}}
 
     <div class="panel panel-default">
         <div class="panel-body">
-            <table class="table table-striped table-bordered table-condensed">
-                <thead>
-                <tr>
-                    <th>Пользователь</th>
-                    <th></th>
-                </tr>
-                </thead>
-                <tbody>
 
-                @foreach($orders as $order)
-                    <tr>
-                        <td>{{ $order->user->name }}</td>
-                        <td>
-                            <input type="button"
-                                   name="ordername"
-                                   value='Заказы магазина "<?= $order->user->name; ?>" за {{ \Carbon\Carbon::today()->format('d/m/Y') }}'
-                                   id="<?= $order->id; ?>"
-                                   class="btn btn-success btn-block view_data"/>
-                        </td>
-                    </tr>
-                @endforeach
-                </tbody>
-            </table>
+            {!! Form::open(['method'=>'GET', 'url'=>Request::fullUrl(), 'class' => 'form-inline']) !!}
+            <div class="form-group">
+                <label class="sr-only" for="exampleInputAmount">Amount (in dollars)</label>
+                <div class="input-group">
+                    <div class="input-group-addon">
+                        <i class="fa fa-calendar"></i>
+                    </div>
+                    <input type="text" class="form-control" name="dateFilter" id="datepicker"
+                           value="{{ isset($request) ? $request->dateFilter : \Carbon\Carbon::now()->format('Y-m-d') }}">
+                </div>
+            </div>
+
+            {!! Form::submit('Фильтровать', ['class' => 'btn btn-primary btn-lg']) !!}
+            {!! Form::close()  !!}
+            @foreach($orders as $order)
+                <div class="col-md-12" style="margin-top: 10px">
+                    <button id="<?= $order->id; ?>" class="btn btn-success btn-block view_data">
+                            <span id="title_<?= $order->id; ?>">
+                                Заказы магазина "<?= $order->user->name; ?>" за {{ \Carbon\Carbon::parse($order->created_at)->format('d/m/Y') }}
+                            </span>
+                    </button>
+                </div>
+            @endforeach
 
             <div id="dataModal" class="modal fade">
                 <div class="modal-dialog">
@@ -89,15 +78,24 @@
     <script src="{{ asset('DataTables/pdfmake-0.1.36/vfs_fonts.js') }}"></script>
     <script src="{{ asset('DataTables/Buttons-1.5.6/js/buttons.html5.min.js') }}"></script>
     <script src="{{ asset('DataTables/Buttons-1.5.6/js/buttons.print.min.js') }}"></script>
+    <script src="{{ asset('bootstrap-datepicker/js/bootstrap-datepicker.min.js') }}"></script>
+    <script src="{{ asset('bootstrap-select/js/bootstrap-select.min.js') }}"></script>
     <script>
 
         $(function () {
+            //Date picker
+            $('#datepicker').datepicker({
+                autoclose: true,
+                format: 'yyyy-mm-dd',
+            })
+
             var order_id = 0;
             var _token = $("input[name=_token]").val();
 
             $('.view_data').click(function () {
+
                 order_id = $(this).attr("id");
-                var ordername = $(this).attr("value");
+                var ordername = $('#title_' + order_id).html();
 
                 $('#modalTitle').html(ordername);
                 $('#dataModal').modal("show");

@@ -15,8 +15,10 @@ Route::group(['prefix' => 'backend','middleware' => ['role:admin']], function() 
     Route::resource('categories', 'Admin\CategoryController');
     Route::resource('products', 'Admin\ProductController');
     Route::post('updateQuantity', 'Admin\ProductController@updateQuantity');
+    //Index page
     Route::post('ordersList', 'Admin\OrderController@index')->name('ordersList');
     Route::get('ordersView', 'Admin\OrderController@ordersView')->name('ordersView');
+
     Route::get('ordersReportView', 'Admin\OrderController@ordersReportView')->name('ordersReportView');
     Route::post('ordersReport', 'Admin\OrderController@ordersReport')->name('ordersReport');;
 

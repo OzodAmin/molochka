@@ -66,9 +66,7 @@ class HomeController extends Controller
         $errors = array();
         $ordersProducts = array();
         $errorProductIds = array();
-
         foreach ($request['quantity'] as $productIdKey => $quantity) {
-
             if ($request['quantity'][$productIdKey] > 0) {
                 $product = Product::find($productIdKey);
 
@@ -80,41 +78,48 @@ class HomeController extends Controller
                     $orderProduct['price'] = $product->price;
                     $ordersProducts[] = $orderProduct;
                 } else {
-                    $errors[] = 'Product "' . $product->title . '" is less than your order';
+                    $errors[] = 'Товар "' . $product->title . '" меньше требуемого.';
                     $errorProductIds[] = $product->id;
                 }
             }
         }
 
         if (count($errors) > 0) {
+            $errors[] = 'Ошибка при оформлении заказа.';
             Order::destroy($order->id);
             return Redirect::back()->withErrors($errors)->withInput()->with(compact('errorProductIds', $errorProductIds));
         } else {
-            foreach ($ordersProducts as $value) {
-                $productId = $value['product_id'];
-                $quantity = $value['quantity'];
-                $price = $value['price'];
+            if(count($ordersProducts) > 0){
+                foreach ($ordersProducts as $value) {
+                    $productId = $value['product_id'];
+                    $quantity = $value['quantity'];
+                    $price = $value['price'];
 
-                $product = Product::find($productId);
+                    $product = Product::find($productId);
 
-                if ($product->quantity >= $quantity) {
-                    $product->quantity = $product->quantity - $quantity;
-                    $product->save();
+                    if ($product->quantity >= $quantity) {
+                        $product->quantity = $product->quantity - $quantity;
+                        $product->save();
 
-                    $orderProduct = new OrderProduct();
-                    $orderProduct->order_id = $value['order_id'];
-                    $orderProduct->product_id = $productId;
-                    $orderProduct->quantity = $quantity;
-                    $orderProduct->price = $price;
-                    $orderProduct->save();
-                } else {
-                    Order::destroy($order->id);
-                    return Redirect::back()->withErrors(['Something went wrong!! Try again.']);
+                        $orderProduct = new OrderProduct();
+                        $orderProduct->order_id = $value['order_id'];
+                        $orderProduct->product_id = $productId;
+                        $orderProduct->quantity = $quantity;
+                        $orderProduct->price = $price;
+                        $orderProduct->save();
+                    } else {
+                        Order::destroy($order->id);
+                        return Redirect::back()->withErrors(['Ошибка при оформлении заказа.']);
+                    }
+
                 }
-
+            }else{
+                $errors[] = 'Ошибка при оформлении заказа';
+                Order::destroy($order->id);
+                return Redirect::back()->withErrors($errors)->withInput()->with(compact('errorProductIds', $errorProductIds));
             }
         }
 
-        return redirect()->route('home')->with('success', 'Order accepted');
+        return redirect()->route('home')->with('success', 'Заказ принят.');
     }
 }
