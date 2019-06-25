@@ -12,7 +12,7 @@ class Order extends Model
 
     public $table = 'orders';
 
-    public $timestamps = true;
+    public $timestamps = false;
 
     protected $fillable = ['user_id', 'total_price', 'status', 'note'];
 

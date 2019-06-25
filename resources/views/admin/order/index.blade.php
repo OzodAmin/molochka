@@ -34,8 +34,10 @@
                 <div class="col-md-12" style="margin-top: 10px">
                     <button id="<?= $order->id; ?>" class="btn btn-success btn-block view_data">
                             <span id="title_<?= $order->id; ?>">
-                                Заказы магазина "<?= $order->user->name; ?>" за {{ \Carbon\Carbon::parse($order->created_at)->format('d/m/Y') }}
+                                Заказы магазина "<?= $order->user->name; ?>" за
+                                {{ \Carbon\Carbon::parse($order->created_at)->format('d/m/Y') }}
                             </span>
+                        (Итого: <span id="total_{{ $order->id }}">{{  number_format($order->total_price, 0, '', ' ') }}</span> Сум)
                     </button>
                 </div>
             @endforeach
@@ -53,9 +55,16 @@
                                 <thead>
                                 <tr>
                                     <th>Товар</th>
+                                    <th>Цена</th>
                                     <th>Количество</th>
                                 </tr>
                                 </thead>
+                                <tfoot>
+                                <tr>
+                                    <th colspan="2" style="text-align:right">Итого:</th>
+                                    <th></th>
+                                </tr>
+                                </tfoot>
                             </table>
                         </div>
                         <div class="modal-footer">
@@ -96,6 +105,7 @@
 
                 order_id = $(this).attr("id");
                 var ordername = $('#title_' + order_id).html();
+                var orderTotal = $('#total_' + order_id).html();
 
                 $('#modalTitle').html(ordername);
                 $('#dataModal').modal("show");
@@ -115,6 +125,7 @@
                     },
                     columns: [
                         {data: 'title', name: 'product.title'},
+                        {data: 'price', name: 'order_product.price'},
                         {data: 'quantity', name: 'order_product.quantity'}
                     ],
                     dom: 'Bfrtip',
@@ -122,14 +133,21 @@
                         {
                             extend: 'print',
                             title: ordername,
+                            footer: true
                         },
                         {
                             extend: 'excel',
                             title: ordername,
+                            footer: true
                         },
-                        // 'csv', 'excel', 'pdf',
-
-                    ]
+                    ],
+                    footerCallback: function (row, data, start, end, display) {
+                        var api = this.api(), data;
+                        // Update footer
+                        $(api.column(2).footer()).html(
+                            orderTotal + ' Сум'
+                        );
+                    }
                 });
 
             });

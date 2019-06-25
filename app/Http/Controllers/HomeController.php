@@ -66,23 +66,27 @@ class HomeController extends Controller
         $errors = array();
         $ordersProducts = array();
         $errorProductIds = array();
-        foreach ($request['quantity'] as $productIdKey => $quantity) {
-            if ($request['quantity'][$productIdKey] > 0) {
-                $product = Product::find($productIdKey);
+        if (isset($request['quantity'])){
+            foreach ($request['quantity'] as $productIdKey => $quantity) {
+                if ($request['quantity'][$productIdKey] > 0) {
+                    $product = Product::find($productIdKey);
 
-                if ($product->quantity >= $quantity) {
-                    $orderProduct = array();
-                    $orderProduct['order_id'] = $order->id;
-                    $orderProduct['product_id'] = $productIdKey;
-                    $orderProduct['quantity'] = $quantity;
-                    $orderProduct['price'] = $product->price;
-                    $ordersProducts[] = $orderProduct;
-                } else {
-                    $errors[] = 'Товар "' . $product->title . '" меньше требуемого.';
-                    $errorProductIds[] = $product->id;
+                    if ($product->quantity >= $quantity) {
+                        $orderProduct = array();
+                        $orderProduct['order_id'] = $order->id;
+                        $orderProduct['product_id'] = $productIdKey;
+                        $orderProduct['quantity'] = $quantity;
+                        $orderProduct['price'] = $product->price;
+                        $ordersProducts[] = $orderProduct;
+                    } else {
+                        $errors[] = 'Товар "' . $product->title . '" меньше требуемого.';
+                        $errorProductIds[] = $product->id;
+                    }
                 }
             }
-        }
+        }else
+            $errors[] = 'Ошибка при оформлении заказа.';
+
 
         if (count($errors) > 0) {
             $errors[] = 'Ошибка при оформлении заказа.';
