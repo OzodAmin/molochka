@@ -27,6 +27,12 @@
                 </a>
             </li>
             <li>
+                <a href="{{ route('ordersAllView') }}">
+                    <i class="fa fa-dollar"></i>
+                    <span>Заказы за весь день</span>
+                </a>
+            </li>
+            <li>
                 <a href="{{ route('ordersReportView') }}">
                     <i class="fa fa-line-chart"></i>
                     <span>Аналитика</span>

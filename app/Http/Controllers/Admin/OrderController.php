@@ -39,6 +39,25 @@ class OrderController extends Controller
         return view('admin.order.index', compact('orders', 'request'));
     }
 
+    public function ordersAllList(Request $request)
+    {
+
+            $orders = Order::join('users', 'orders.user_id', '=', 'users.id')->
+            join('order_product', 'order_product.order_id', '=', 'orders.id')->
+            join('product', 'order_product.product_id', '=', 'product.id')->
+            whereDate('orders.created_at',  $request->orderDate)->
+            orderBy('users.id', 'ASC')->
+            select(['orders.created_at', 'users.name', 'product.title', 'order_product.quantity', 'order_product.price']);
+
+            return DataTables::of($orders)->make(true);
+
+    }
+
+    public function ordersAllView()
+    {
+        return view('admin.order.AllOrders');
+    }
+
     public function ordersReportView()
     {
         $products = Product::get();

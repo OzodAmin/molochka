@@ -20,9 +20,9 @@ class HomeController extends Controller
 
     public function index()
     {
-        $order = Order::where('user_id', auth()->id())->whereDate('created_at', '=', Carbon::today()->toDateString())->count();
+        $order = Order::where('user_id', auth()->id())->whereDate('created_at', '=', Carbon::today()->addDay(1)->toDateString())->count();
         if ($order > 0) {
-            $order = Order::where('user_id', auth()->id())->whereDate('created_at', '=', Carbon::today()->toDateString())->firstOrFail();
+            $order = Order::where('user_id', auth()->id())->whereDate('created_at', '=', Carbon::today()->addDay(1)->toDateString())->firstOrFail();
 
             return view('orderView', compact('order'));
         }
