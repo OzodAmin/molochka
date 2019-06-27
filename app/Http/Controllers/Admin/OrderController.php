@@ -8,6 +8,7 @@ use App\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Session;
 use Yajra\DataTables\Facades\DataTables;
 
 class OrderController extends Controller
@@ -29,27 +30,34 @@ class OrderController extends Controller
 
     public function ordersView(Request $request)
     {
+        if ($request->has('orderId')) {
+            $order = Order::find($request->orderId);
+            if (isset($order)) {
+                $order->delete();
+                Session::flash('success', 'Order deleted successfully');
+            }
+        }
         if ($request->has('dateFilter'))
             $date = $request->dateFilter;
         else
             $date = Carbon::today()->toDateString();
 
         $orders = Order::whereDate('orders.created_at', '=', $date)->orderBy('user_id', 'ASC')->get();
-//        dd($orders);
+
         return view('admin.order.index', compact('orders', 'request'));
     }
 
     public function ordersAllList(Request $request)
     {
 
-            $orders = Order::join('users', 'orders.user_id', '=', 'users.id')->
-            join('order_product', 'order_product.order_id', '=', 'orders.id')->
-            join('product', 'order_product.product_id', '=', 'product.id')->
-            whereDate('orders.created_at',  $request->orderDate)->
-            orderBy('users.id', 'ASC')->
-            select(['orders.created_at', 'users.name', 'product.title', 'order_product.quantity', 'order_product.price']);
+        $orders = Order::join('users', 'orders.user_id', '=', 'users.id')->
+        join('order_product', 'order_product.order_id', '=', 'orders.id')->
+        join('product', 'order_product.product_id', '=', 'product.id')->
+        whereDate('orders.created_at', $request->orderDate)->
+        orderBy('users.id', 'ASC')->
+        select(['orders.created_at', 'users.name', 'product.title', 'order_product.quantity', 'order_product.price']);
 
-            return DataTables::of($orders)->make(true);
+        return DataTables::of($orders)->make(true);
 
     }
 

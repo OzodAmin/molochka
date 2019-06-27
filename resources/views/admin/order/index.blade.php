@@ -2,7 +2,7 @@
 @extends('admin.layouts.app')
 
 @section('title')
-    Заказы за {{ \Carbon\Carbon::today()->format('d/m/Y') }}
+    Заказы
 @endsection
 
 @section('css')
@@ -15,32 +15,68 @@
 
     <div class="panel panel-default">
         <div class="panel-body">
+            <?php
+            if (isset($request->dateFilter))
+                $date =  $request->dateFilter;
+            else
+                $date =  \Carbon\Carbon::now()->format('Y-m-d');
+            ?>
 
             {!! Form::open(['method'=>'GET', 'url'=>Request::fullUrl(), 'class' => 'form-inline']) !!}
             <div class="form-group">
-                <label class="sr-only" for="exampleInputAmount">Amount (in dollars)</label>
                 <div class="input-group">
                     <div class="input-group-addon">
                         <i class="fa fa-calendar"></i>
                     </div>
                     <input type="text" class="form-control" name="dateFilter" id="datepicker"
-                           value="{{ isset($request) ? $request->dateFilter : \Carbon\Carbon::now()->format('Y-m-d') }}">
+                           value="{{ $date }}">
                 </div>
             </div>
 
             {!! Form::submit('Фильтровать', ['class' => 'btn btn-primary btn-lg']) !!}
             {!! Form::close()  !!}
-            @foreach($orders as $order)
-                <div class="col-md-12" style="margin-top: 10px">
-                    <button id="<?= $order->id; ?>" class="btn btn-success btn-block view_data">
+
+            <h3>Заказы за {{ $date }}</h3>
+
+            <table class="table table-striped table-bordered table-condensed">
+                <thead>
+                <tr>
+                    <th>Наименование</th>
+                    <th>Действия</th>
+                </tr>
+                </thead>
+                <tbody>
+
+                @foreach ($orders as $order)
+
+                    <tr class="categories-users">
+                        <td>
+                            <button id="<?= $order->id; ?>" class="btn btn-success btn-block view_data">
                             <span id="title_<?= $order->id; ?>">
                                 Заказы магазина "<?= $order->user->name; ?>" за
                                 {{ \Carbon\Carbon::parse($order->created_at)->format('d/m/Y') }}
                             </span>
-                        (Итого: <span id="total_{{ $order->id }}">{{  number_format($order->total_price, 0, '', ' ') }}</span> Сум)
-                    </button>
-                </div>
-            @endforeach
+                                (Итого: <span
+                                        id="total_{{ $order->id }}">{{  number_format($order->total_price, 0, '', ' ') }}</span>
+                                Сум)
+                            </button>
+                        </td>
+                        <td>
+                            {!! Form::open(['method'=>'GET', 'url'=>Request::fullUrl()]) !!}
+
+                                <input type="hidden" name="orderId" value="{{ $order->id }}">
+                                <input type="hidden" name="dateFilter"
+                                       value="{{ isset($request) ? $request->dateFilter : \Carbon\Carbon::now()->format('Y-m-d') }}">
+
+                                <button type="submit" id="delete-task-{{ $order->id }}" class="btn btn-danger">
+                                    <i class="fa fa-btn fa-trash"></i> Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                @endforeach
+                </tbody>
+            </table>
 
             <div id="dataModal" class="modal fade">
                 <div class="modal-dialog">
