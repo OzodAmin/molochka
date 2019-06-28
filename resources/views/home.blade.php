@@ -35,7 +35,7 @@
                 <?php
                 if (old('quantity'))
                     $oldQuantityInput = old('quantity');
-                
+
                 if (isset($oldQuantityInput) && in_array($product->id, session()->get('errorProductIds'))) {
                     $errorClass = 'bo4';
                     $errorTitle = 'bg-danger';
@@ -92,9 +92,8 @@
 						Итого:
 					</span>
 
-                    <input class="m-text21 w-size6 w-full-sm" id="totalPrice" name="totalPrice" type="text"
-                           value="0"
-                           readonly>
+                    <span class="m-text21 w-size6 w-full-sm" id="totalPrice">
+                        </span>
                     <span class="w-size6"> сум</span>
                 </div>
 
@@ -144,7 +143,7 @@
             for (var i = 0; i < divs.length; i += 1)
                 totalCartPrice += Number(divs[i].innerHTML);
 
-            $('#totalPrice').val(totalCartPrice);
+            $('#totalPrice').html(totalCartPrice);
         }
     </script>
 @endsection
