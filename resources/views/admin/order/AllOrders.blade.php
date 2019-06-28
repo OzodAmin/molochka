@@ -65,7 +65,7 @@
             });
 
             $('#datepicker').change(function () {
-               var orderDate = this.value;
+                var orderDate = this.value;
                 $("#table").dataTable().fnDestroy()
                 $('#table').DataTable({
                     processing: true,
@@ -80,7 +80,15 @@
                         data: {orderDate: orderDate, _token: _token},
                     },
                     columns: [
-                        {data: 'created_at', name: 'product.title'},
+                        {
+                            data: 'created_at',
+                            type: "date ",
+                            render: function (data) {
+                                var date = new Date(data);
+                                var month = date.getMonth() + 1;
+                                return date.getDate() + "." + (month.length > 1 ? month : "0" + month) + "." + date.getFullYear();
+                            }
+                        },
                         {data: 'name', name: 'product.title'},
                         {data: 'title', name: 'product.title'},
                         {data: 'price', name: 'order_product.price'},
