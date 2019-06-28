@@ -20,10 +20,8 @@ class HomeController extends Controller
 
     public function index()
     {
-        $order = Order::where('user_id', auth()->id())->whereDate('created_at', '=', Carbon::today()->addDay(1)->toDateString())->count();
-        if ($order > 0) {
-            $order = Order::where('user_id', auth()->id())->whereDate('created_at', '=', Carbon::today()->addDay(1)->toDateString())->firstOrFail();
-
+        $order = Order::where('user_id', auth()->id())->whereDate('created_at', '=', Carbon::today()->toDateString())->first();
+        if (!empty($order)) {
             return view('orderView', compact('order'));
         }
 
@@ -109,6 +107,6 @@ class HomeController extends Controller
             }
         }
 
-        return redirect()->route('home')->with('success', 'Заказ принят.');
+        return view('orderView', compact('order'))->with('success', 'Заказ принят.');
     }
 }
