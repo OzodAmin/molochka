@@ -69,7 +69,7 @@
                                         name="quantity[{{$product->id}}]"
                                         onchange="qtyChange({{ $product->id. ','.$product->quantity }}, this.value)"
                                         onkeypress="javascript:return isNumber(event)"
-                                        value="{{ isset($oldQuantityInput) ? $oldQuantityInput[$product->id] : 0 }}">
+                                        value="{{ isset($oldQuantityInput) ? $oldQuantityInput[$product->id] : '' }}">
                             </div>
                         </div>
 
