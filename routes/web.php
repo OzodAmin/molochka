@@ -22,6 +22,9 @@ Route::group(['prefix' => 'backend', 'middleware' => ['role:admin']], function (
     Route::get('ordersAllView', 'Admin\OrderController@ordersAllView')->name('ordersAllView');
 
     Route::get('ordersReportView', 'Admin\OrderController@ordersReportView')->name('ordersReportView');
-    Route::post('ordersReport', 'Admin\OrderController@ordersReport')->name('ordersReport');;
+    Route::post('ordersReport', 'Admin\OrderController@ordersReport')->name('ordersReport');
+
+    Route::get('system', 'Admin\SystemController@index')->name('system');
+    Route::patch('systemUpdate/{id}', 'Admin\SystemController@update')->name('system.update');
 
 });

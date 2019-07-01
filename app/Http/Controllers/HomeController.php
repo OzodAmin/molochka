@@ -6,6 +6,7 @@ use App\Model\Category;
 use App\Model\Order;
 use App\Model\OrderProduct;
 use App\Model\Product;
+use App\Model\System;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Config;
@@ -25,8 +26,9 @@ class HomeController extends Controller
             return view('orderView', compact('order'));
         }
 
-        $beginTime = Carbon::parse(Config::get('custom.systemBegin'));
-        $endTime = Carbon::parse(Config::get('custom.systemEnd'));
+        $system = System::find(1);
+        $beginTime = Carbon::parse($system->systemBegin);
+        $endTime = Carbon::parse($system->systemEnd);
 
         if ($beginTime->gt(Carbon::now())) {
             return view('timer', compact('beginTime'));
