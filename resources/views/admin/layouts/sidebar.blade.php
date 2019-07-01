@@ -39,6 +39,12 @@
                 </a>
             </li>
             <li>
+                <a href="{{ route('system') }}">
+                    <i class="fa fa-line-chart"></i>
+                    <span>Системные параметры</span>
+                </a>
+            </li>
+            <li>
                 <a href="{{ route('logout') }}" onclick="event.preventDefault();document.getElementById('logout-form').submit();">
                     <i class="fa fa-sign-out"></i>
                     <span>Выход</span>

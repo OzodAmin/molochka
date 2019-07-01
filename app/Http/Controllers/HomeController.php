@@ -6,6 +6,7 @@ use App\Model\Category;
 use App\Model\Order;
 use App\Model\OrderProduct;
 use App\Model\Product;
+use App\Model\System;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Config;
@@ -20,15 +21,14 @@ class HomeController extends Controller
 
     public function index()
     {
-        $order = Order::where('user_id', auth()->id())->whereDate('created_at', '=', Carbon::today()->addDay(1)->toDateString())->count();
-        if ($order > 0) {
-            $order = Order::where('user_id', auth()->id())->whereDate('created_at', '=', Carbon::today()->addDay(1)->toDateString())->firstOrFail();
-
+        $order = Order::where('user_id', auth()->id())->whereDate('created_at', '=', Carbon::today()->toDateString())->first();
+        if (!empty($order)) {
             return view('orderView', compact('order'));
         }
 
-        $beginTime = Carbon::parse(Config::get('custom.systemBegin'));
-        $endTime = Carbon::parse(Config::get('custom.systemEnd'));
+        $system = System::find(1);
+        $beginTime = Carbon::parse($system->systemBegin);
+        $endTime = Carbon::parse($system->systemEnd);
 
         if ($beginTime->gt(Carbon::now())) {
             return view('timer', compact('beginTime'));
