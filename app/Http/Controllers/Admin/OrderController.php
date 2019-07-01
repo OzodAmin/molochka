@@ -20,7 +20,7 @@ class OrderController extends Controller
             join('order_product', 'order_product.order_id', '=', 'orders.id')->
             join('product', 'order_product.product_id', '=', 'product.id')->
             where('orders.id', '=', $request->order_id)->
-            orderBy('users.id', 'ASC')->
+            orderBy('order.created_at', 'DESC')->
             select(['product.title', 'order_product.quantity', 'order_product.price']);
 
             return DataTables::of($orders)->make(true);
