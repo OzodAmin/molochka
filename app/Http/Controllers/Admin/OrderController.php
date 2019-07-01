@@ -20,7 +20,7 @@ class OrderController extends Controller
             join('order_product', 'order_product.order_id', '=', 'orders.id')->
             join('product', 'order_product.product_id', '=', 'product.id')->
             where('orders.id', '=', $request->order_id)->
-            orderBy('order.created_at', 'DESC')->
+            orderBy('users.id', 'ASC')->
             select(['product.title', 'order_product.quantity', 'order_product.price']);
 
             return DataTables::of($orders)->make(true);
@@ -42,7 +42,7 @@ class OrderController extends Controller
         else
             $date = Carbon::today()->toDateString();
 
-        $orders = Order::whereDate('orders.created_at', '=', $date)->orderBy('user_id', 'ASC')->get();
+        $orders = Order::whereDate('orders.created_at', '=', $date)->orderBy('created_at', 'DESC')->get();
 
         return view('admin.order.index', compact('orders', 'request'));
     }
