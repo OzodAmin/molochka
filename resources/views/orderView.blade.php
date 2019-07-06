@@ -4,25 +4,22 @@
     Заказ
 @endsection
 
-@section('css')
-    <link rel="stylesheet" type="text/css" href="{{ asset('vendor/bootstrap/css/bootstrap.min.css') }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('fonts/font-awesome-4.7.0/css/font-awesome.min.css') }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('fonts/themify/themify-icons.css') }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('fonts/Linearicons-Free-v1.0.0/icon-font.min.css') }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('fonts/elegant-font/html-css/style.css') }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('vendor/animate/animate.css') }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('vendor/animsition/css/animsition.min.css') }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('vendor/css-hamburgers/hamburgers.min.css') }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('vendor/slick/slick.css') }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('css/util.css') }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('css/main.css') }}">
-@endsection
-
 @section('content')
 
-    <section class="bg-title-page p-b-50 flex-col-c-m" style="background-image: url({{ asset('images/heading-pages-01.jpg') }});">
+    @if (session()->has('success'))
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <strong>{{ session('success') }}</strong>
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    @endif
+
+    <section class="bg-title-page p-b-50 flex-col-c-m"
+             style="background-image: url({{ asset('images/heading-pages-01.jpg') }});">
         <h2 class="l-text2 t-center">
-            Заказ магазина "{{ $order->user->name }}" за {{ \Carbon\Carbon::parse($order->created_at)->format('d/m/Y') }}
+            Заказ магазина "{{ $order->user->name }}"
+            за {{ \Carbon\Carbon::parse($order->created_at)->format('d/m/Y') }}
         </h2>
     </section>
 
@@ -44,7 +41,9 @@
                                 <td class="col-md-6">{{ $orderS->title }}</td>
                                 <td class="col-md-2">{{ number_format($orderS->pivot->price, 0, '', ' ') }} сум</td>
                                 <td class="col-md-2">{{ $orderS->pivot->quantity }} шт</td>
-                                <td class="col-md-2">{{ number_format($orderS->pivot->price * $orderS->pivot->quantity, 0, '', ' ') }} сум</td>
+                                <td class="col-md-2">{{ number_format($orderS->pivot->price * $orderS->pivot->quantity, 0, '', ' ') }}
+                                    сум
+                                </td>
                             </tr>
                         @endforeach
 
@@ -68,5 +67,3 @@
         </div>
     </section>
 @endsection
-
-

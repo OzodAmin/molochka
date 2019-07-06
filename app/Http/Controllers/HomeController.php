@@ -113,7 +113,7 @@ class HomeController extends Controller
 
             }
         }
-
-        return view('orderView', compact('order'))->with('success', 'Заказ принят.');
+        return redirect()->action('HomeController@index');
+//        return view('orderView', compact('order'))->with('success', 'Заказ принят.');
     }
 }
