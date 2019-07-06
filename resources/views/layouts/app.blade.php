@@ -38,35 +38,42 @@
             </a>
 
             <!-- Menu -->
-        {{--<div class="wrap_menu">--}}
-        {{--<nav class="menu">--}}
-        {{--<ul class="main_menu">--}}
-        {{--@foreach($categories as $category)--}}
-        {{--<li class="sale-noti">--}}
-        {{--<a href="{{ route('category',$category->slug) }}">{{ $category->name }}</a>--}}
-        {{--</li>--}}
-        {{--@endforeach--}}
-        {{--</ul>--}}
-        {{--</nav>--}}
-        {{--</div>--}}
+            {{--<div class="wrap_menu">--}}
+            {{--<nav class="menu">--}}
+            {{--<ul class="main_menu">--}}
+            {{--@foreach($categories as $category)--}}
+            {{--<li class="sale-noti">--}}
+            {{--<a href="{{ route('category',$category->slug) }}">{{ $category->name }}</a>--}}
+            {{--</li>--}}
+            {{--@endforeach--}}
+            {{--</ul>--}}
+            {{--</nav>--}}
+            {{--</div>--}}
 
             @auth
-            <div class="header-icons">
-                <p>{{ Auth::user()->name }}</p>
+                <div class="header-icons">
+                    <p>{{ Auth::user()->name }}</p>
 
-                <span class="linedivide1"></span>
-
-                <div class="header-wrapicon2">
-                    <a href="{{ route('logout') }}"
-                       onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                        <img src="{{ asset('images/exit.png') }}" class="header-icon1" alt="ICON">
+                    @role('admin')
+                    <span class="linedivide1"></span>
+                    <a href="{{ url('backend') }}" class="header-wrapicon1 dis-block">
+                        <img src="{{ asset('images/admin.png') }}" class="header-icon1" alt="ICON">
                     </a>
-                    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
-                        @csrf
-                    </form>
+                    @endrole
+
+                    <span class="linedivide1"></span>
+
+                    <div class="header-wrapicon2">
+                        <a href="{{ route('logout') }}"
+                           onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                            <img src="{{ asset('images/exit.png') }}" class="header-icon1" alt="ICON">
+                        </a>
+                        <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                            @csrf
+                        </form>
+                    </div>
                 </div>
-            </div>
-                @endauth
+            @endauth
         </div>
     </div>
 
@@ -77,11 +84,17 @@
             <img src="{{ asset('images/logo.png') }}" alt="IMG-LOGO">
         </a>
 
-    @auth
             <div class="btn-show-menu">
                 <!-- Header Icon mobile -->
                 <div class="header-icons-mobile">
                     <p>{{ Auth::user()->name }}</p>
+
+                    @role('admin')
+                    <span class="linedivide1"></span>
+                    <a href="{{ url('backend') }}" class="header-wrapicon1 dis-block">
+                        <img src="{{ asset('images/admin.png') }}" class="header-icon1" alt="ICON">
+                    </a>
+                    @endrole
 
                     <span class="linedivide2"></span>
 
@@ -92,14 +105,7 @@
                         </a>
                     </div>
                 </div>
-
-                {{--<div class="btn-show-menu-mobile hamburger hamburger--squeeze">--}}
-                {{--<span class="hamburger-box">--}}
-                {{--<span class="hamburger-inner"></span>--}}
-                {{--</span>--}}
-                {{--</div>--}}
             </div>
-        @endauth
     </div>
 
     <!-- Menu Mobile -->

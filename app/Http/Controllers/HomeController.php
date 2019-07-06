@@ -56,6 +56,11 @@ class HomeController extends Controller
 
     public function order(Request $request)
     {
+        $order = Order::where('user_id', auth()->id())->whereDate('created_at', '=', Carbon::today()->toDateString())->first();
+        if (!empty($order)) {
+            return view('orderView', compact('order'));
+        }
+
         $totalPrice = 0;
         $errors = array();
         $ordersProducts = array();
@@ -78,13 +83,13 @@ class HomeController extends Controller
 
                 }
             }
-        } else
-            $errors[] = 'Ошибка при оформлении заказа.';
+        }
 
-        if (count($errors) > 0) {
+        if (count($errors) > 0 || count($ordersProducts) <= 0) {
             $errors[] = 'Ошибка при оформлении заказа.';
             return Redirect::back()->withErrors($errors)->withInput()->with(compact('errorProductIds', $errorProductIds));
         } else {
+
             $order = Order::create([
                 'user_id' => auth()->id(),
                 'total_price' => $totalPrice,
