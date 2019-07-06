@@ -42,7 +42,7 @@ class OrderController extends Controller
         else
             $date = Carbon::today()->toDateString();
 
-        $orders = Order::whereDate('orders.created_at', '=', $date)->orderBy('user_id', 'ASC')->get();
+        $orders = Order::whereDate('orders.created_at', '=', $date)->orderBy('created_at', 'DESC')->get();
 
         return view('admin.order.index', compact('orders', 'request'));
     }
