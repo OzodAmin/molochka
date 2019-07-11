@@ -4,6 +4,12 @@
 @section('title')
     Пользователи
 @endsection
+
+@section('css')
+    <link rel="stylesheet" href="{{ asset('bootstrap-select/css/bootstrap-select.css') }}">
+    <script src="{{ asset('bootstrap-select/js/bootstrap-select.js') }}"></script>
+@endsection
+
 @section('content')
     <section class="content-header">
         <h1>
@@ -14,19 +20,26 @@
             </a>
         </h1>
     </section>
-
-    @if (count($errors) > 0)
-        <div class="alert alert-danger alert-dismissible">
-            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-            <h4><i class="icon fa fa-ban"></i> Alert!</h4>
-            @foreach ($errors->all() as $error)
-                <p>{{ $error }}</p>
-            @endforeach
-        </div>
-    @endif
-
     <div class="panel panel-default">
         <div class="panel-body">
+            {!! Form::open(['method'=>'GET','url'=>Request::fullUrl(),'role'=>'search', 'autocomplete' => 'off'])  !!}
+                <div class="form-group col-md-12">
+                    <select class="selectpicker form-control"
+                            name="userId"
+                            data-container="body"
+                            data-live-search="true"
+                            title="Поиск пользователя"
+                            data-hide-disabled="true">
+                        @foreach($usersArray as $key=>$index)
+                            <option value="{{ $key }}">{{ $index }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                {!! Form::submit('Фильтровать', ['class' => 'btn btn-primary  btn-block col-md-4']) !!}
+            {!! Form::close() !!}
+
+
             <table class="table table-striped table-bordered table-condensed">
                 <thead>
                 <tr>
@@ -88,7 +101,7 @@
                                                        value="{{ $user->username }}"
                                                        required autocomplete="username">
                                                 @error('username')
-                                                    <span class="invalid-feedback" role="alert">
+                                                <span class="invalid-feedback" role="alert">
                                                         <strong>{{ $message }}</strong>
                                                     </span>
                                                 @enderror
@@ -135,20 +148,24 @@
                                             <div class="form-group @error('password') has-error @enderror">
                                                 <label for="password" class="col-md-4 col-form-label text-md-right">Пароль</label>
 
-                                                <input id="password" type="password" class="form-control @error('password') is-invalid @enderror"
+                                                <input id="password" type="password"
+                                                       class="form-control @error('password') is-invalid @enderror"
                                                        name="password" required autocomplete="new-password">
 
                                                 @error('password')
-                                                    <span class="invalid-feedback" role="alert">
+                                                <span class="invalid-feedback" role="alert">
                                                         <strong>{{ $message }}</strong>
                                                     </span>
                                                 @enderror
                                             </div>
 
                                             <div class="form-group">
-                                                <label for="password-confirm" class="col-md-4 col-form-label text-md-right">Повторить пароль</label>
+                                                <label for="password-confirm"
+                                                       class="col-md-4 col-form-label text-md-right">Повторить
+                                                    пароль</label>
 
-                                                <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required
+                                                <input id="password-confirm" type="password" class="form-control"
+                                                       name="password_confirmation" required
                                                        autocomplete="new-password">
                                             </div>
                                         </div>
@@ -161,6 +178,11 @@
                                     </div>
                                 </div>
                             </div>
+
+                            <a href="{{ route('accounting.show', ['id' => $user->id]) }}" type="button"
+                               class="btn btn-info">
+                                <i class="fa fa-btn fa-calculator"></i> Бухгалтерия
+                            </a>
                         </td>
                     </tr>
                 @endforeach
@@ -172,25 +194,5 @@
 @endsection
 
 @section('script')
-    <script src="{{ asset('sweetalert/sweetalert.min.js') }}"></script>
-
-    <script type="text/javascript">
-        function updateQuantity(id) {
-            var quantity = $("#" + id).html();
-            var token = document.getElementsByName("_token")[0].value;
-            $.ajax({
-                type: "POST",
-                url: "{{ url('backend/updateQuantity') }}",
-                data: {
-                    quantity: quantity,
-                    id: id,
-                    _token: token
-                },
-                success: function (response) {
-                    swal("Success", response, "success");
-                    console.log(response);
-                }
-            });
-        }
-    </script>
+    <script src="{{ asset('bootstrap-select/js/bootstrap-select.js') }}"></script>
 @endsection

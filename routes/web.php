@@ -11,6 +11,7 @@ Route::post('order', 'HomeController@order')->name('order');
 Route::group(['prefix' => 'backend', 'middleware' => ['role:admin']], function () {
 
     Route::get('/', 'Admin\BackendController@index');
+    Route::resource('accounting', 'Admin\AccountingController');
     Route::resource('users', 'Admin\UserController');
     Route::resource('categories', 'Admin\CategoryController');
     Route::resource('products', 'Admin\ProductController');

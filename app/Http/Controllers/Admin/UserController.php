@@ -9,10 +9,20 @@ use App\Http\Controllers\Controller;
 
 class UserController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $users = User::orderBy('id')->paginate(10);
-        return view('admin.user.index', compact('users'));
+        if ($request->has('userId') && $request->userId !== null) {
+            $users = User::where('id', $request->userId)->paginate(10);
+        }else{
+            $users = User::orderBy('id')->paginate(10);
+        }
+        $uersSelect = User::get();
+        $usersArray = [];
+        foreach ($uersSelect as $item) {
+            $usersArray[$item->id] = $item->name;
+        }
+
+        return view('admin.user.index', compact('users', 'usersArray'));
     }
 
     public function create()
