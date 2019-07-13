@@ -20,6 +20,7 @@
             <table class="table table-striped table-bordered table-condensed">
                 <thead>
                 <tr>
+                    <th>Порядок</th>
                     <th>Наименование</th>
                     <th>Цена</th>
                     <th>Кол-во</th>
@@ -31,6 +32,11 @@
                 @foreach ($products as $key => $product)
 
                     <tr class="categories-users">
+                        <td>
+                            <button type="submit" class="btn btn-primary btn-block">
+                                {{ $product->order }}
+                            </button>
+                        </td>
                         <td>{{ $product->title }}</td>
                         <td>{{ number_format($product->price, 0, '', ' ') }} сум</td>
                         <td contenteditable="true"

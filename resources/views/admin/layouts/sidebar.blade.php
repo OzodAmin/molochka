@@ -39,6 +39,12 @@
                 </a>
             </li>
             <li>
+                <a href="{{ route('accounting.index') }}">
+                    <i class="fa fa-calculator"></i>
+                    <span>Бухгалтерия</span>
+                </a>
+            </li>
+            <li>
                 <a href="{{ route('system') }}">
                     <i class="fa fa-line-chart"></i>
                     <span>Системные параметры</span>

@@ -20,4 +20,9 @@ class User extends Authenticatable
         'username' => ['required', 'string', 'max:255', 'unique:users'],
     ];
     public static $rules_password = ['password' => ['required', 'string', 'min:8', 'confirmed'],];
+
+    public function accounting()
+    {
+        return $this->hasMany('App\Model\Accounting');
+    }
 }

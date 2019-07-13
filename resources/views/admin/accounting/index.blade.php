@@ -2,123 +2,82 @@
 @extends('admin.layouts.app')
 
 @section('title')
-    {{ $user->name }}
+    Бухгалтерия
 @endsection
 
 @section('css')
-    <link href="{{ asset('DataTables/DataTables-1.10.18/css/jquery.dataTables.min.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('bootstrap-select/css/bootstrap-select.css') }}">
+    <script src="{{ asset('bootstrap-select/js/bootstrap-select.js') }}"></script>
 @endsection
 
 @section('content')
-
+    <section class="content-header">
+        <h1>
+            Бухгалтерия
+        </h1>
+    </section>
     <div class="panel panel-default">
         <div class="panel-body">
-            <h3>{{ $user->name }}</h3>
-
-            <button class="btn btn-primary  btn-block" type="button" data-toggle="collapse"
-                    data-target="#collapseExample"
-                    aria-expanded="false" aria-controls="collapseExample">
-                Добавить за {{ \Carbon\Carbon::now()->format('d/m/Y') }}
-            </button>
-
-            <div class="collapse" id="collapseExample">
-                <div class="well">
-                    {!! Form::open(['route' => 'accounting.store']) !!}
-                    <div class="form-group col-md-4">
-                        <label for="field_1">Внутренний:</label>
-                        {{ Form::text('field_1', null, ['min' => '0', 'class' => 'form-control', 'required' => true]) }}
-                    </div>
-
-                    <div class="form-group col-md-4">
-                        <label for="field_2">Заказы:</label>
-                        {{ Form::text('field_2', null, ['min' => '0', 'class' => 'form-control', 'required' => true]) }}
-                    </div>
-
-                    <div class="form-group col-md-4">
-                        <label for="field_3">Инкассация:</label>
-                        {{ Form::text('field_3', null, ['min' => '0', 'class' => 'form-control', 'required' => true]) }}
-                    </div>
-
-                    <div class="clearfix"></div>
-
-                    <div class="form-group col-md-4">
-                        <label for="field_4">Терминал:</label>
-                        {{ Form::text('field_4', null, ['min' => '0', 'class' => 'form-control', 'required' => true]) }}
-                    </div>
-
-                    <div class="form-group col-md-4">
-                        <label for="field_5">Деньги:</label>
-                        {{ Form::text('field_5', null, ['min' => '0', 'class' => 'form-control', 'required' => true]) }}
-                    </div>
-
-                    <input type="hidden" value="{{ $user->id }}" name="user_id">
-
-                    {!! Form::submit('Сохранить', ['class' => 'btn btn-primary  btn-block col-md-4']) !!}
-                    <div class="clearfix"></div>
-                    {!! Form::close() !!}
-                </div>
+            {!! Form::open(['method'=>'GET','url'=>Request::fullUrl(),'role'=>'search', 'autocomplete' => 'off'])  !!}
+            <div class="form-group col-md-12">
+                <select class="selectpicker form-control"
+                        name="userId"
+                        data-container="body"
+                        data-live-search="true"
+                        title="Поиск пользователя"
+                        data-hide-disabled="true">
+                    @foreach($usersArray as $key=>$index)
+                        <option value="{{ $key }}">{{ $index }}</option>
+                    @endforeach
+                </select>
             </div>
 
-            <table class="table table-striped table-bordered" id="table">
+            {!! Form::submit('Фильтровать', ['class' => 'btn btn-primary  btn-block col-md-4']) !!}
+            {!! Form::close() !!}
+
+
+            <table class="table table-striped table-bordered table-condensed">
                 <thead>
                 <tr>
-                    <th>Число</th>
-                    <th>Внутренний</th>
-                    <th>Заказы</th>
-                    <th>Инкассация</th>
-                    <th>Терминал</th>
-                    <th>Деньги</th>
+                    <th>Магазин</th>
+                    <th>Остаток</th>
+                    <th>Действия</th>
                 </tr>
                 </thead>
                 <tbody>
+
+                @foreach ($users as $user)
+<?php
+//dd($user->accounting)
+?>
+                    <tr class="categories-users">
+                        <td>{{ $user->name }}</td>
+                        <td>{{ $user->username }}</td>
+                        <td>
+                            <form action="{{ url('backend/accounting/'.$user->id) }}" method="POST"
+                                  style="display: inline-block">
+                                {{ csrf_field() }}
+                                {{ method_field('DELETE') }}
+
+                                <button type="submit" id="delete-task-{{ $user->id }}" class="btn btn-danger">
+                                    <i class="fa fa-btn fa-trash"></i> Снять деньги
+                                </button>
+                            </form>
+
+                            <a href="{{ route('accounting.show', ['id' => $user->id]) }}" type="button"
+                               class="btn btn-info">
+                                <i class="fa fa-btn fa-calculator"></i> Бухгалтерия
+                            </a>
+                        </td>
+                    </tr>
+                @endforeach
                 </tbody>
             </table>
         </div>
     </div>
+    {{ $users->links() }}
 @endsection
 
 @section('script')
-    <script src="{{ asset('DataTables/DataTables-1.10.18/js/jquery.dataTables.min.js') }}"></script>
-    <script src="{{ asset('DataTables/Buttons-1.5.6/js/dataTables.buttons.min.js') }}"></script>
-    <script src="{{ asset('DataTables/Buttons-1.5.6/js/buttons.flash.min.js') }}"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.18.1/moment.min.js"></script>
-    <script src="{{ asset('DataTables/pdfmake-0.1.36/pdfmake.min.js') }}"></script>
-    <script src="{{ asset('DataTables/pdfmake-0.1.36/vfs_fonts.js') }}"></script>
-    <script src="{{ asset('DataTables/Buttons-1.5.6/js/buttons.html5.min.js') }}"></script>
-    <script src="{{ asset('DataTables/Buttons-1.5.6/js/buttons.print.min.js') }}"></script>
-
-    <script>
-        $(function () {
-            $('#table').DataTable({
-                processing: true,
-                serverSide: true,
-                ordering: false,
-                info: false,
-                searching: false,
-                paging: true,
-                ajax: {
-                    url: '{!! route( 'accounting.index', ['id' => $user->id] ) !!}',
-                    method: "get",
-                },
-                columns: [
-                    {data: 'created_at'},
-                    {data: 'field_1'},
-                    {data: 'field_2'},
-                    {data: 'field_3'},
-                    {data: 'field_4'},
-                    {data: 'field_5'}
-                ],
-                columnDefs: [{
-                    targets: 0, render: function (data) {
-                        return moment(data).format('DD/MM/YYYY');
-                    }
-                }],
-                dom: 'Bfrtip',
-                buttons: [
-                    'print', 'excel'
-                ]
-            });
-        });
-    </script>
+    <script src="{{ asset('bootstrap-select/js/bootstrap-select.js') }}"></script>
 @endsection
