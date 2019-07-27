@@ -3,13 +3,13 @@
 namespace App;
 
 use Illuminate\Notifications\Notifiable;
+use Laravel\Passport\HasApiTokens;
 use Zizaco\Entrust\Traits\EntrustUserTrait;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class User extends Authenticatable
 {
-    use Notifiable;
-    use EntrustUserTrait;
+    use Notifiable, HasApiTokens, EntrustUserTrait;
 
     protected $fillable = ['name', 'email', 'password', 'username'];
 
@@ -20,6 +20,11 @@ class User extends Authenticatable
         'username' => ['required', 'string', 'max:255', 'unique:users'],
     ];
     public static $rules_password = ['password' => ['required', 'string', 'min:8', 'confirmed'],];
+
+    public function findForPassport($username)
+    {
+        return $this->where('username', $username)->first();
+    }
 
     public function accounting()
     {

@@ -60,7 +60,7 @@
                                 {{ method_field('DELETE') }}
 
                                 <button type="submit" id="delete-task-{{ $user->id }}" class="btn btn-danger">
-                                    <i class="fa fa-btn fa-trash"></i> Снять деньги
+                                    <i class="fa fa-btn fa-trash"></i> Снять деньгиphp artisan migrate
                                 </button>
                             </form>
 

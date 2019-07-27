@@ -24,31 +24,36 @@
                     <th>Наименование</th>
                     <th>Цена</th>
                     <th>Кол-во</th>
-                    <th>Действия </th>
+                    <th>Действия</th>
                 </tr>
                 </thead>
                 <tbody>
 
                 @foreach ($products as $key => $product)
 
-                    <tr class="categories-users">
+                    <tr>
                         <td>
-                            <button type="submit" class="btn btn-primary btn-block">
+                            <button id="{{ $product->id }}" class="btn btn-primary btn-block editOrder">
                                 {{ $product->order }}
                             </button>
                         </td>
-                        <td>{{ $product->title }}</td>
+                        <td>
+                            <span id="productTitle_{{ $product->id }}">
+                                {{ $product->title }}
+                            </span>
+                        </td>
                         <td>{{ number_format($product->price, 0, '', ' ') }} сум</td>
                         <td contenteditable="true"
                             onblur="updateQuantity({{ $product->id }})"
                             id="{{ $product->id }}">
-                                {{ $product->quantity }}
+                            {{ $product->quantity }}
                         </td>
                         <td>
                             <a class="btn btn-primary" href="{{ route('products.edit',$product->id) }}">
                                 <i class="fa fa-btn fa-edit"></i> Edit
                             </a>
-                            <form action="{{ url('backend/products/'.$product->id) }}" method="POST" style="display: inline-block">
+                            <form action="{{ url('backend/products/'.$product->id) }}" method="POST"
+                                  style="display: inline-block">
                                 {{ csrf_field() }}
                                 {{ method_field('DELETE') }}
 
@@ -61,6 +66,37 @@
                 @endforeach
                 </tbody>
             </table>
+
+            <div id="dataModal" class="modal fade">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                            <h4 class="modal-title" id="modalTitle"></h4>
+                        </div>
+                        <div class="modal-body">
+                            <form action="{{ route('updateOrder') }}" method="POST">
+                                <div class="form-group col-md-6">
+                                    <label for="exampleInputEmail1">Old order:</label>
+                                    <input type="text" class="form-control productInputOldOrder" disabled="true">
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="exampleInputEmail1">New order:</label>
+                                    <input type="text" class="form-control" name="newOrder" id="productInputNewOrder" required>
+                                </div>
+                                <input type="hidden" name="productId" id="productInputId">
+                                <input type="hidden" name="oldOrder" id="productInputOldOrder" class="productInputOldOrder">
+                                {{ csrf_field() }}
+                                {!! Form::submit('Сохранить', ['class' => 'btn btn-primary']) !!}
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 @endsection
@@ -69,11 +105,23 @@
     <script src="{{ asset('sweetalert/sweetalert.min.js') }}"></script>
 
     <script type="text/javascript">
+        $(function () {
+            $('.editOrder').click(function () {
+                var productId = $(this).attr("id");
+                var productName = $('#productTitle_' + productId).html();
+                var order = $(this).html();
+                $('#modalTitle').html(productName);
+                $('#dataModal').modal("show");
+                $('#productInputId').val(productId);
+                $('.productInputOldOrder').val(order);
+            });
+        });
+
         function updateQuantity(id) {
-            var quantity = $("#"+id).html();
+            var quantity = $("#" + id).html();
             var token = document.getElementsByName("_token")[0].value;
             $.ajax({
-                type:"POST",
+                type: "POST",
                 url: "{{ url('backend/updateQuantity') }}",
                 data: {
                     quantity: quantity,

@@ -37,7 +37,7 @@ class HomeController extends Controller
             return view('timer', compact('beginTime'));
         } else {
             $categories = Category::get();
-            $products = Product::orderBy('id')->get();
+            $products = Product::orderBy('order')->get();
             return view('home', compact('products', 'categories'));
         }
     }

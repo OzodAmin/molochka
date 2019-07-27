@@ -15,6 +15,7 @@ Route::group(['prefix' => 'backend', 'middleware' => ['role:admin']], function (
     Route::resource('users', 'Admin\UserController');
     Route::resource('categories', 'Admin\CategoryController');
     Route::resource('products', 'Admin\ProductController');
+    Route::post('updateOrder', 'Admin\ProductController@updateOrder')->name('updateOrder');
     Route::post('updateQuantity', 'Admin\ProductController@updateQuantity');
     //Orders page
     Route::post('ordersList', 'Admin\OrderController@index')->name('ordersList');
