@@ -57,7 +57,7 @@
                     @role('admin')
                     <span class="linedivide1"></span>
                     <a href="{{ url('backend') }}" class="header-wrapicon1 dis-block">
-                        <img src="{{ asset('images/admin.png') }}" class="header-icon1" alt="ICON">
+                        <img src="{{ asset('images/user.png') }}" class="header-icon1" alt="ICON">
                     </a>
                     @endrole
 

@@ -64,7 +64,7 @@ class ProductController extends Controller
         $product = Product::find($request->id);
         $product->quantity = (int)filter_var($request->quantity, FILTER_SANITIZE_NUMBER_INT);
         $product->save();
-        echo "Quantity successfully updated";
+        echo "";
     }
 
     public function updateOrder(Request $request)

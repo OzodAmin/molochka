@@ -45,7 +45,7 @@
                         <td>{{ number_format($product->price, 0, '', ' ') }} сум</td>
                         <td contenteditable="true"
                             onblur="updateQuantity({{ $product->id }})"
-                            id="{{ $product->id }}">
+                            id="updateQuantity_{{ $product->id }}">
                             {{ $product->quantity }}
                         </td>
                         <td>
@@ -118,7 +118,7 @@
         });
 
         function updateQuantity(id) {
-            var quantity = $("#" + id).html();
+            var quantity = $("#updateQuantity_" + id).html();
             var token = document.getElementsByName("_token")[0].value;
             $.ajax({
                 type: "POST",
